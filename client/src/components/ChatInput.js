@@ -1,15 +1,11 @@
 import { PaperAirplaneIcon } from '@heroicons/react/solid'
 import { useRef } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { newMessage } from '../slices/messageSlice'
-import { useParams } from 'react-router-dom'
 
-export default function ChatInput({ user }) {
+export default function ChatInput({ user, conversation }) {
     const inputRef = useRef()
     const dispatch = useDispatch()
-    const { username } = useParams()
-    const { conversations } = useSelector(state => state.conversation)
-    const conversation = conversations.find(c => c.members.some(m => m.memberUsername === username))
 
     function sendMessage(e) {
         e.preventDefault()
